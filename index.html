@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Text Explorer: Discover the World Around Us</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation & Progress Bar -->
+  <header class="sticky-top bg-white shadow-sm border-bottom border-success-subtle" id="topHeader" style="display: none;">
+    <div class="container py-2">
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-success rounded-pill"><i class="bi bi-compass"></i> Grade IX English</span>
+          <span class="fw-bold text-primary-dark small d-none d-md-inline" id="navStudentInfo"></span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2 rounded-pill">
+            <i class="bi bi-star-fill text-warning me-1"></i> Score: <span id="liveScore">0</span>
+          </span>
+        </div>
+      </div>
+      <!-- Progress Bar -->
+      <div class="progress" style="height: 8px;" role="progressbar" aria-label="Learning Progress">
+        <div class="progress-bar bg-gradient-nature progress-bar-striped progress-bar-animated" id="mainProgressBar" style="width: 0%"></div>
+      </div>
+      <!-- Step Indicator -->
+      <div class="d-flex justify-content-between text-muted x-small mt-1 px-1">
+        <span id="stepLabel1" class="step-dot active">1. Identity</span>
+        <span id="stepLabel2" class="step-dot">2. Objectives</span>
+        <span id="stepLabel3" class="step-dot">3. Material</span>
+        <span id="stepLabel4" class="step-dot">4. Reading & Quiz</span>
+        <span id="stepLabel5" class="step-dot">5. Result</span>
+        <span id="stepLabel6" class="step-dot">6. Reflection</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container my-4">
+
+    <!-- 1. HOME PAGE -->
+    <section id="section-home" class="page-section active">
+      <div class="hero-card p-4 p-md-5 rounded-4 shadow-lg text-center position-relative overflow-hidden">
+        <div class="hero-badge mb-3 d-inline-block px-3 py-1 rounded-pill bg-white text-success fw-bold shadow-sm">
+          <i class="bi bi-book-half me-1"></i> Bahasa Inggris Kelas IX • SMP Islam Terpadu
+        </div>
+        
+        <!-- Nature & Animal Illustration SVG -->
+        <div class="hero-illustration my-3">
+          <svg viewBox="0 0 600 220" class="w-100" style="max-height: 210px;" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sky & Sun -->
+            <circle cx="500" cy="50" r="32" fill="#FDE047" opacity="0.9"/>
+            <!-- Mountains / Volcano -->
+            <polygon points="80,190 190,65 300,190" fill="#1E6091"/>
+            <polygon points="168,90 190,65 212,90 198,85 190,95 182,85" fill="#F8FAFC"/>
+            <polygon points="230,190 350,80 470,190" fill="#2A9D8F"/>
+            <!-- Clouds -->
+            <path d="M100,45 Q115,30 130,45 Q145,35 155,50 L95,50 Z" fill="#FFFFFF" opacity="0.85"/>
+            <path d="M360,40 Q375,25 390,40 Q405,30 415,45 L355,45 Z" fill="#FFFFFF" opacity="0.85"/>
+            <!-- Trees -->
+            <rect x="65" y="155" width="8" height="35" fill="#78350F"/>
+            <circle cx="69" cy="145" r="22" fill="#16A34A"/>
+            <rect x="495" y="150" width="10" height="40" fill="#78350F"/>
+            <circle cx="500" cy="138" r="26" fill="#15803D"/>
+            <!-- Ground -->
+            <rect x="20" y="188" width="560" height="16" rx="8" fill="#22C55E"/>
+            <!-- Cute Stylized Animal (Komodo / Reptile Silhouette Badge) -->
+            <ellipse cx="300" cy="176" rx="45" ry="12" fill="#0F766E"/>
+            <circle cx="348" cy="170" r="10" fill="#0F766E"/>
+            <circle cx="351" cy="168" r="2.5" fill="#FFFFFF"/>
+            <path d="M255,176 Q220,165 205,182" stroke="#0F766E" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h1 class="display-5 fw-extrabold text-white mb-2 text-shadow">
+          REPORT TEXT EXPLORER
+        </h1>
+        <p class="lead text-white-90 fw-semibold mb-3">
+          "Discover the World Around Us"
+        </p>
+        <p class="text-white-80 mx-auto mb-4" style="max-width: 650px;">
+          <em>"Dan di bumi ini terdapat tanda-tanda (kekuasaan Allah) bagi orang-orang yang yakin." (QS. Adz-Dzariyat: 20)</em><br/>
+          Mari menjelajahi keajaiban alam dan satwa ciptaan Allah SWT sambil mengasah kemampuan membaca teks bahasa Inggris!
+        </p>
+        <button class="btn btn-warning btn-lg px-5 py-3 rounded-pill fw-bold shadow text-dark pulse-btn" onclick="goToSection('section-identity', 1)">
+          <i class="bi bi-rocket-takeoff-fill me-2"></i> START LEARNING
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. STUDENT IDENTITY -->
+    <section id="section-identity" class="page-section">
+      <div class="card border-0 shadow-sm rounded-4 mx-auto" style="max-width: 580px;">
+        <div class="card-header bg-nature-gradient text-white p-4 rounded-top-4">
+          <h3 class="mb-1 fw-bold"><i class="bi bi-person-badge me-2"></i>Student Identity</h3>
+          <p class="mb-0 small opacity-90">Isi identitasmu dengan lengkap sebelum memulai eksplorasi.</p>
+        </div>
+        <div class="card-body p-4">
+          <form id="identityForm" novalidate>
+            <div class="mb-3">
+              <label for="studentName" class="form-label fw-bold">Student Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-lg" id="studentName" placeholder="Contoh: Ahmad Fauzan" required />
+              <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+            </div>
+            <div class="mb-3">
+              <label for="studentClass" class="form-label fw-bold">Class <span class="text-danger">*</span></label>
+              <select class="form-select form-select-lg" id="studentClass" required>
+                <option value="" selected disabled>-- Pilih Kelas --</option>
+                <option value="IX-A">IX-A</option>
+                <option value="IX-B">IX-B</option>
+                <option value="IX-C">IX-C</option>
+                <option value="IX-D">IX-D</option>
+              </select>
+              <div class="invalid-feedback">Silakan pilih kelasmu.</div>
+            </div>
+            <div class="mb-4">
+              <label for="attendanceNumber" class="form-label fw-bold">Attendance Number (Nomor Absen) <span class="text-danger">*</span></label>
+              <input type="number" class="form-control form-control-lg" id="attendanceNumber" min="1" max="50" placeholder="Contoh: 12" required />
+              <div class="invalid-feedback">Nomor absen wajib diisi (1-50).</div>
+            </div>
+
+            <div id="duplicateWarning" class="alert alert-warning d-none small">
+              <i class="bi bi-exclamation-triangle-fill me-1"></i>
+              Data dengan nama & kelas ini sudah pernah mengirimkan nilai. Anda tetap dapat berlatih, namun pengiriman ulang ke server dibatasi untuk menjaga keaslian nilai.
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-outline-secondary px-4 rounded-pill" onclick="goToSection('section-home', 0)">
+                <i class="bi bi-arrow-left me-1"></i> Back
+              </button>
+              <button type="submit" class="btn btn-success px-4 rounded-pill fw-bold">
+                Continue <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LEARNING OBJECTIVES -->
+    <section id="section-objectives" class="page-section">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-primary text-white p-4 rounded-top-4">
+          <h3 class="mb-1 fw-bold"><i class="bi bi-bullseye me-2"></i>Learning Objectives</h3>
+          <p class="mb-0 small opacity-90">Capaian Pembelajaran: Peserta didik mampu mengidentifikasi <em>detailed information</em> dari teks report.</p>
+        </div>
+        <div class="card-body p-4">
+          <p class="text-muted mb-4">Setelah menyelesaikan media pembelajaran interaktif ini, kamu diharapkan mampu:</p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="objective-item p-3 rounded-3 border bg-light-green h-100 fade-in-up">
+                <span class="badge bg-success mb-2">Objective 1</span>
+                <h6 class="fw-bold mb-1">Identify Specific Information</h6>
+                <p class="small text-muted mb-0">Mengidentifikasi informasi spesifik (nama ilmiah, habitat, ukuran, makanan) dalam <em>report text</em>.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="objective-item p-3 rounded-3 border bg-light-blue h-100 fade-in-up">
+                <span class="badge bg-primary mb-2">Objective 2</span>
+                <h6 class="fw-bold mb-1">Find Key Facts</h6>
+                <p class="small text-muted mb-0">Menemukan fakta-fakta ilmiah penting secara eksplisit berdasarkan bacaan.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="objective-item p-3 rounded-3 border bg-light-blue h-100 fade-in-up">
+                <span class="badge bg-primary mb-2">Objective 3</span>
+                <h6 class="fw-bold mb-1">Identify Object Characteristics</h6>
+                <p class="small text-muted mb-0">Mengidentifikasi ciri fisik, perilaku, dan karakteristik objek yang dijelaskan dalam teks.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="objective-item p-3 rounded-3 border bg-light-green h-100 fade-in-up">
+                <span class="badge bg-success mb-2">Objective 4</span>
+                <h6 class="fw-bold mb-1">Determine True & False Statements</h6>
+                <p class="small text-muted mb-0">Menentukan pernyataan yang benar atau salah berdasarkan fakta dalam teks.</p>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="objective-item p-3 rounded-3 border bg-warning-subtle fade-in-up">
+                <span class="badge bg-warning text-dark mb-2">Objective 5</span>
+                <h6 class="fw-bold mb-1">Answer Reading Comprehension Questions</h6>
+                <p class="small text-muted mb-0">Menjawab pertanyaan pemahaman bacaan (LOTS, MOTS, dan HOTS) dengan tepat sebagai bentuk rasa syukur atas kebesaran ciptaan Allah SWT.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-outline-secondary px-4 rounded-pill" onclick="goToSection('section-identity', 1)">
+              <i class="bi bi-arrow-left me-1"></i> Back
+            </button>
+            <button class="btn btn-success px-4 rounded-pill fw-bold" onclick="goToSection('section-material', 3)">
+              Learn the Material <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LEARN THE MATERIAL -->
+    <section id="section-material" class="page-section">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-nature-gradient text-white p-4 rounded-top-4">
+          <h3 class="mb-1 fw-bold"><i class="bi bi-journal-richtext me-2"></i>Learn the Material: Report Text</h3>
+          <p class="mb-0 small opacity-90">Klik setiap tab materi di bawah ini untuk memahami konsep dasar Report Text.</p>
+        </div>
+        <div class="card-body p-4">
+          <!-- Interactive Tabs -->
+          <ul class="nav nav-pills nav-fill gap-2 mb-4 p-2 bg-light rounded-3" id="materialTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active fw-bold" data-bs-toggle="pill" data-bs-target="#tab-def" type="button">1. Definition & Function</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-bold" data-bs-toggle="pill" data-bs-target="#tab-struct" type="button">2. Generic Structure</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-bold" data-bs-toggle="pill" data-bs-target="#tab-lang" type="button">3. Language Features</button>
+            </li>
+          </ul>
+
+          <div class="tab-content" id="materialTabContent">
+            <!-- Tab 1: Definition & Social Function -->
+            <div class="tab-pane fade show active" id="tab-def">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="p-4 rounded-4 border border-success-subtle bg-light-green h-100">
+                    <h5 class="fw-bold text-success"><i class="bi bi-info-circle-fill me-2"></i>Definition of Report Text</h5>
+                    <p><strong>Report Text</strong> is a text that presents information about something in general based on research, observation, or scientific facts.</p>
+                    <div class="alert alert-light border small mb-0">
+                      <strong>Bedanya dengan Descriptive Text:</strong><br/>
+                      • <em>Descriptive</em>: Membahas objek <strong>spesifik</strong> (Contoh: <em>My pet cat, Brownie</em>).<br/>
+                      • <em>Report</em>: Membahas objek secara <strong>umum/ilmiah</strong> (Contoh: <em>Cats in general</em>).
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-4 rounded-4 border border-primary-subtle bg-light-blue h-100">
+                    <h5 class="fw-bold text-primary"><i class="bi bi-lightbulb-fill me-2"></i>Social Function (Tujuan Sosial)</h5>
+                    <p>To describe the way things are, with reference to a range of natural, man-made, and social phenomena in our environment.</p>
+                    <p class="small text-muted mb-0">
+                      Secara sederhana: Menyampaikan fakta-fakta objektif tentang hewan, tumbuhan, fenomena alam, atau benda di sekitar kita agar pembaca memperoleh pengetahuan yang akurat.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Generic Structure -->
+            <div class="tab-pane fade" id="tab-struct">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="card border-success h-100 rounded-4">
+                    <div class="card-body">
+                      <span class="badge bg-success mb-2">Part 1</span>
+                      <h5 class="fw-bold">a. General Classification</h5>
+                      <p class="small">Berisi pernyataan umum yang memperkenalkan objek yang dibahas, meliputi nama ilmiah, kelas/kategori, atau definisi umumnya.</p>
+                      <div class="bg-light p-3 rounded-3 small">
+                        <strong>Example:</strong><br/>
+                        <em>"Komodo dragons (Varanus komodoensis) are the largest living lizards on Earth. They belong to the monitor lizard family."</em>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card border-primary h-100 rounded-4">
+                    <div class="card-body">
+                      <span class="badge bg-primary mb-2">Part 2</span>
+                      <h5 class="fw-bold">b. Description</h5>
+                      <p class="small">Menjelaskan fakta-fakta rinci tentang objek tersebut, seperti: ciri fisik (<em>physical appearance</em>), habitat, makanan (<em>diet</em>), perilaku (<em>behavior</em>), dan cara berkembang biak.</p>
+                      <div class="bg-light p-3 rounded-3 small">
+                        <strong>Example:</strong><br/>
+                        <em>"Adult Komodo dragons can grow up to 3 meters long and weigh around 70 kilograms. They live on Indonesian islands such as Komodo and Rinca."</em>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Language Features -->
+            <div class="tab-pane fade" id="tab-lang">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="p-3 border rounded-3 h-100">
+                    <h6 class="fw-bold text-success">a. Simple Present Tense</h6>
+                    <p class="small text-muted mb-1">Digunakan untuk menyatakan fakta umum dan kebenaran ilmiah.</p>
+                    <span class="badge bg-success-subtle text-success-emphasis">Example: Orangutans <u>live</u> in tropical rainforests.</span>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 border rounded-3 h-100">
+                    <h6 class="fw-bold text-primary">b. General Nouns</h6>
+                    <p class="small text-muted mb-1">Kata benda yang merujuk pada kelompok umum (biasanya bentuk jamak tanpa 'the').</p>
+                    <span class="badge bg-primary-subtle text-primary-emphasis">Example: <u>Volcanoes</u>, <u>Komodo dragons</u>, <u>Reptiles</u>.</span>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 border rounded-3 h-100">
+                    <h6 class="fw-bold text-success">c. Technical Terms</h6>
+                    <p class="small text-muted mb-1">Istilah ilmiah atau teknis yang berkaitan dengan topik bacaan.</p>
+                    <span class="badge bg-success-subtle text-success-emphasis">Example: <u>Carnivores</u>, <u>magma</u>, <u>arboreal</u>, <u>venom</u>.</span>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 border rounded-3 h-100">
+                    <h6 class="fw-bold text-primary">d. Relating Verbs (Linking Verbs)</h6>
+                    <p class="small text-muted mb-1">Kata kerja penghubung untuk mendeskripsikan identitas atau ciri objek.</p>
+                    <span class="badge bg-primary-subtle text-primary-emphasis">Example: <u>is</u>, <u>are</u>, <u>have</u>, <u>belong to</u>, <u>consist of</u>.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-outline-secondary px-4 rounded-pill" onclick="goToSection('section-objectives', 2)">
+              <i class="bi bi-arrow-left me-1"></i> Back
+            </button>
+            <button class="btn btn-success px-4 rounded-pill fw-bold" onclick="startReadingCorner()">
+              Go to Reading Corner <i class="bi bi-book ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 & 6. READING CORNER + INTERACTIVE QUIZ -->
+    <section id="section-reading" class="page-section">
+      <!-- Topic Selector Pills -->
+      <div class="d-flex flex-wrap gap-2 justify-content-center mb-3" id="textTopicNav">
+        <button class="btn btn-topic active" id="topicBtn0" onclick="selectText(0)">
+          <i class="bi bi-1-circle-fill me-1"></i> Komodo Dragons <span class="badge bg-light text-dark ms-1" id="statusText0">Unfinished</span>
+        </button>
+        <button class="btn btn-topic" id="topicBtn1" onclick="selectText(1)">
+          <i class="bi bi-2-circle-fill me-1"></i> Orangutans <span class="badge bg-light text-dark ms-1" id="statusText1">Unfinished</span>
+        </button>
+        <button class="btn btn-topic" id="topicBtn2" onclick="selectText(2)">
+          <i class="bi bi-3-circle-fill me-1"></i> Volcanoes <span class="badge bg-light text-dark ms-1" id="statusText2">Unfinished</span>
+        </button>
+      </div>
+
+      <div class="row g-4">
+        <!-- Reading Passage Column -->
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-nature-gradient text-white p-3 rounded-top-4 d-flex justify-content-between align-items-center">
+              <h5 class="mb-0 fw-bold" id="readingTitle">Text 1: Komodo Dragons</h5>
+              <span class="badge bg-white text-success" id="readingWordCount">175 words</span>
+            </div>
+            <div class="card-body p-4">
+              <!-- Dynamic Illustration Container -->
+              <div id="readingIllustration" class="mb-3 rounded-3 overflow-hidden border bg-light text-center p-2"></div>
+              
+              <!-- Passage Content -->
+              <div id="readingContent" class="reading-text lh-lg text-dark"></div>
+
+              <!-- Islamic Value Reflection Box -->
+              <div class="alert alert-success mt-3 mb-0 small rounded-3">
+                <i class="bi bi-stars me-1"></i> <strong>Tadabbur Alam:</strong> <span id="readingTadabbur"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Quiz Column -->
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-primary text-white p-3 rounded-top-4 d-flex justify-content-between align-items-center">
+              <h5 class="mb-0 fw-bold"><i class="bi bi-patch-question-fill me-2"></i>Comprehension Quiz</h5>
+              <span class="badge bg-warning text-dark" id="quizQuestionCounter">Question 1 of 5</span>
+            </div>
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="mb-2">
+                  <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle" id="questionLevelBadge">LOTS • Detailed Info</span>
+                </div>
+                <h5 class="fw-bold mb-4" id="quizQuestionText">Loading question...</h5>
+
+                <!-- Options Container -->
+                <div id="quizOptions" class="d-grid gap-2"></div>
+
+                <!-- 7. INSTANT FEEDBACK BOX -->
+                <div id="instantFeedbackBox" class="mt-4 p-3 rounded-3 d-none">
+                  <h6 class="fw-bold mb-1" id="feedbackTitle"></h6>
+                  <p class="small mb-1" id="feedbackExplanation"></p>
+                  <p class="small fw-semibold mb-0 fst-italic" id="feedbackMotivation"></p>
+                </div>
+              </div>
+
+              <!-- Quiz Navigation Buttons -->
+              <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+                <button class="btn btn-outline-secondary rounded-pill px-3" id="prevQuestionBtn" onclick="prevQuestion()">
+                  <i class="bi bi-chevron-left"></i> Prev Q
+                </button>
+                <button class="btn btn-primary rounded-pill px-4 fw-bold d-none" id="nextQuestionBtn" onclick="nextQuestion()">
+                  Next Question <i class="bi bi-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation for Reading Section -->
+      <div class="d-flex justify-content-between mt-4">
+        <button class="btn btn-outline-secondary px-4 rounded-pill" onclick="goToSection('section-material', 3)">
+          <i class="bi bi-arrow-left me-1"></i> Back to Material
+        </button>
+        <button class="btn btn-success px-4 rounded-pill fw-bold" id="finishAllQuizzesBtn" onclick="goToFinalScore()" disabled>
+          View Final Score <i class="bi bi-trophy-fill ms-1"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 8. FINAL SCORE -->
+    <section id="section-score" class="page-section">
+      <div class="card border-0 shadow-lg rounded-4 mx-auto text-center overflow-hidden" style="max-width: 680px;">
+        <div class="bg-nature-gradient text-white p-4">
+          <i class="bi bi-award-fill display-3 text-warning"></i>
+          <h2 class="fw-extrabold mt-2 mb-0">LEARNING RESULT</h2>
+          <p class="mb-0 opacity-90">Report Text Explorer: Discover the World Around Us</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+          <div class="row g-2 mb-4 text-start bg-light p-3 rounded-3 border">
+            <div class="col-6"><strong>Student Name:</strong> <span id="resName">-</span></div>
+            <div class="col-6"><strong>Class:</strong> <span id="resClass">-</span></div>
+            <div class="col-6"><strong>Attendance No:</strong> <span id="resAttendance">-</span></div>
+            <div class="col-6"><strong>Total Questions:</strong> 15 Questions</div>
+          </div>
+
+          <!-- Score Circle -->
+          <div class="score-circle mx-auto mb-3 d-flex flex-column justify-content-center align-items-center shadow">
+            <span class="small text-uppercase fw-bold text-muted">Final Score</span>
+            <span class="display-3 fw-extrabold text-success" id="resFinalScore">0</span>
+          </div>
+
+          <h4 class="fw-bold text-primary mb-2" id="resPredicate">Predikat: -</h4>
+          <p class="text-muted mb-4" id="resMotivation">-</p>
+
+          <div class="row g-3 mb-4">
+            <div class="col-4">
+              <div class="p-3 rounded-3 bg-success-subtle text-success-emphasis">
+                <div class="h4 fw-bold mb-0" id="resCorrect">0</div>
+                <div class="small">Correct</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 rounded-3 bg-danger-subtle text-danger-emphasis">
+                <div class="h4 fw-bold mb-0" id="resWrong">0</div>
+                <div class="small">Incorrect</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 rounded-3 bg-primary-subtle text-primary-emphasis">
+                <div class="h6 fw-bold mb-0" id="resPerText">0 / 0 / 0</div>
+                <div class="small">T1 / T2 / T3</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-lg px-5 rounded-pill fw-bold" onclick="goToSection('section-reflection', 6)">
+            Continue to Learning Reflection <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. LEARNING REFLECTION -->
+    <section id="section-reflection" class="page-section">
+      <div class="card border-0 shadow-sm rounded-4 mx-auto" style="max-width: 720px;">
+        <div class="card-header bg-primary text-white p-4 rounded-top-4">
+          <h3 class="mb-1 fw-bold"><i class="bi bi-chat-heart-fill me-2"></i>Learning Reflection</h3>
+          <p class="mb-0 small opacity-90">Refleksikan pengalaman belajarmu hari ini dan kirimkan hasil belajarmu ke guru.</p>
+        </div>
+        <div class="card-body p-4">
+          <form id="reflectionForm">
+            <div class="mb-3">
+              <label class="form-label fw-bold">1. What did you learn today? <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="refLearned" rows="2" placeholder="Tuliskan hal baru yang kamu pelajari hari ini..." required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">2. What information was easy to find? <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="refEasy" rows="2" placeholder="Informasi apa yang paling mudah kamu temukan dari bacaan?" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">3. What difficulties did you face? <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="refDifficulties" rows="2" placeholder="Kesulitan apa yang kamu temui saat membaca atau menjawab soal?" required></textarea>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-bold">4. How confident are you in understanding report texts? <span class="text-danger">*</span></label>
+              <select class="form-select" id="refConfidence" required>
+                <option value="" selected disabled>-- Pilih Tingkat Kepercayaan Diri --</option>
+                <option value="Very Confident (Sangat Percaya Diri)">⭐⭐⭐⭐⭐ Very Confident (Sangat Percaya Diri)</option>
+                <option value="Confident (Percaya Diri)">⭐⭐⭐⭐ Confident (Percaya Diri)</option>
+                <option value="Fairly Confident (Cukup Percaya Diri)">⭐⭐⭐ Fairly Confident (Cukup Percaya Diri)</option>
+                <option value="Need More Practice (Butuh Latihan Lagi)">⭐⭐ Need More Practice (Butuh Latihan Lagi)</option>
+              </select>
+            </div>
+
+            <!-- Submission Status Alert -->
+            <div id="submitAlert" class="alert d-none" role="alert"></div>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <button type="button" class="btn btn-outline-secondary px-4 rounded-pill" onclick="goToSection('section-score', 5)">
+                <i class="bi bi-arrow-left me-1"></i> Back
+              </button>
+              <button type="submit" class="btn btn-success btn-lg px-5 rounded-pill fw-bold" id="submitFinalBtn">
+                <i class="bi bi-cloud-arrow-up-fill me-2"></i> Submit All Results
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-muted small py-4">
+    <p class="mb-0">Report Text Explorer • Media Pembelajaran Bahasa Inggris Kelas IX SMP Islam Terpadu</p>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- App Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
